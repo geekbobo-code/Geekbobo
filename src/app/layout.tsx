@@ -1,14 +1,13 @@
-// app/layout.tsx
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Providers } from "@/components/providers";
 import "./globals.css";
-import { NextAuthProvider } from "./providers";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "My SaaS Dashboard",
-  description: "The central hub for your business.",
+  title: "GeekBobo SaaS Platform",
+  description: "The ultimate multi-tenant SaaS platform for your business",
 };
 
 export default function RootLayout({
@@ -19,7 +18,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <NextAuthProvider>{children}</NextAuthProvider>
+        <Providers>
+          {children}
+        </Providers>
       </body>
     </html>
   );
